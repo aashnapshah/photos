@@ -37,12 +37,18 @@ nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
 button.ph{cursor:zoom-in}button.ph:hover{opacity:.85}
 .phead{padding:clamp(40px,7vw,80px) 0 clamp(32px,5vw,56px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .phead h1{font-weight:300;font-size:clamp(26px,3.6vw,42px);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 0;line-height:1.1}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,40px);align-items:start;max-width:980px;margin:0 auto}
+/* wide side margins, so about two rows show when the page opens */
+.grid{--gap:clamp(14px,3vw,40px);max-width:clamp(780px,54vw,1000px);margin:0 auto}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);align-items:start}.four+.four{margin-top:var(--gap)}
+/* each series opens with its title */
+.rl{font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 24px;outline:none}
+
 .pnav{display:flex;justify-content:space-between;gap:20px;padding:72px 0 24px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .work{border-top:1px solid var(--line);margin-top:96px;padding:clamp(64px,9vw,110px) 0;text-align:center}
 .work h2{font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 18px}
 .work p{color:var(--mute);margin:0 0 36px}
 .out{display:inline-block;border:1px solid var(--ink);padding:14px 30px;transition:background .2s,color .2s}
+.work .mail{margin:20px 0 0}.mail a:hover{color:var(--ink)}
 .out:hover{background:var(--ink);color:#fff}
 /* front page: uneven sizes with open space, on two shared column lines.
    Big photos run columns 1-7, small ones 9-12; every vertical gap is a multiple of --u. */
@@ -61,9 +67,9 @@ button.ph{cursor:zoom-in}button.ph:hover{opacity:.85}
 .more{color:var(--mute);display:inline-block;padding:8px 0}.more:hover{color:var(--ink)}.more i{display:inline-block;font-style:normal;margin-left:.3em;transition:transform .2s}.more:hover i{transform:translateX(5px)}
 @media(prefers-reduced-motion:reduce){.more i{transition:none}.more:hover i{transform:none}}
 
-/* People, Events and Places share one page */
-.sect{padding-top:calc(clamp(40px,5.5vw,72px)*2)}.sect h2{font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;max-width:980px;margin:0 auto 32px}
-.edit .sect{scroll-margin-top:48px}#people{padding-top:48px;scroll-margin-top:96px}.edit #people{scroll-margin-top:144px}
+/* portfolio: one page of series, each with its name above it */
+#v-cat{padding-top:40px}.ser{scroll-margin-top:120px}.ser+.ser{margin-top:clamp(56px,5vw,72px)}.ser.over{outline:2px solid #111;outline-offset:8px}
+
 #v-about{padding:40px 0 60px}
 .btn{display:inline-block;padding-bottom:7px;border-bottom:1px solid var(--ink)}
 .empty{padding:40px 0 80px;color:var(--mute)}
@@ -73,6 +79,8 @@ button.ph{cursor:zoom-in}button.ph:hover{opacity:.85}
 .ab-photo img{display:block;width:176px;height:229px;object-fit:cover}
 @media(max-width:560px){.ab{grid-template-columns:1fr}.ab-photo{justify-self:start}}
 .ab-bio p{margin:0 0 16px;color:#444}
+.svc{margin:28px 0 0;white-space:nowrap}.svc i{font-style:normal;font-weight:300;color:#c4c4c4;margin:0 .9em 0 .74em}
+@media(max-width:400px){.svc{letter-spacing:.1em}.svc i{margin:0 .7em 0 .6em}}
 .ab-bio a{border-bottom:1px solid var(--line)}
 
 
@@ -118,23 +126,25 @@ footer nav{gap:22px}
  header nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:6px clamp(22px,7vw,120px) 18px;border-bottom:1px solid var(--line)}
  header nav.open{display:flex}header nav a{padding:12px 0;width:max-content}
  .menu{display:block}.soc{display:none}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .four{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
  .secs{grid-template-columns:1fr;max-width:300px;gap:36px}
  .tools{opacity:1;left:6px;right:6px;top:6px;flex-wrap:wrap;justify-content:flex-end}.tools button{width:34px;height:34px}
- .cv{display:block}.cv+.cv{margin-top:56px}.cv-b{display:block;margin-top:26px}.cv-b a{margin:56px 0 0 22%}
- .cv+.cv>a+a{margin-top:56px}.cv+.cv .sm,.wv .v{margin-right:22%}
+ /* front page: one column, every photo full width with the same gap; the header already shows the name */
+ .cv{display:flex;flex-direction:column;align-items:stretch;gap:28px}.cv+.cv{margin-top:28px}.cv-b{display:contents}.cv1{padding-top:8px}.cv:last-child{margin-bottom:28px}
+ .ab-head{order:-1;margin-bottom:-12px}.ab-head h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}.ab-head p{margin:0}
+ .menu{font-size:11px}
  .phead{padding:36px 0 28px}
  .pnav{padding-top:48px}
  .work{margin-top:64px}
- .edit .bar{position:static}.edit header{top:0}
+ 
  .bar .wrap{gap:8px 12px}.bar .sp{margin-left:0;width:100%}
  .bar a,.bar button{padding:10px 12px}
  .drop{padding:26px 16px}
- #people,.edit #people{padding-top:36px;scroll-margin-top:64px}.edit .sect{scroll-margin-top:0}
+ #v-cat,#v-about{padding-top:28px}.ser{scroll-margin-top:84px}.rl{margin-bottom:20px}
  .box{padding:48px 12px 80px}.box img{max-width:100%;max-height:72vh}
  .nv.p,.nv.n{top:auto;bottom:16px}
- footer .wrap{padding:24px 22px}
+ footer .wrap{padding:24px clamp(22px,7vw,120px)}
 }
 :focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -144,54 +154,43 @@ footer nav{gap:22px}
 <header><div class="wrap">
  <a class="logo" href="#home">Aashna Shah</a>
  <nav id="nav" class="cap">
-  <a href="#people">People</a><a href="#events">Events</a><a href="#places">Places</a><a href="#about">About</a>
+   <a href="#portfolio">Portfolio</a><a href="#about">About</a>
  </nav>
- <div class="soc cap"><a href="#about">Instagram</a><a href="mailto:aashna.p.s@gmail.com">Email</a></div>
+ <div class="soc cap"><a href="#about">Instagram</a><a href="mailto:aashna.p.s@gmail.com?subject=Photography%20inquiry">Email</a></div>
  <button class="menu cap" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </div></header>
 
 <main class="wrap">
  <section class="view" id="v-home">
   <div id="cover"></div>
-  <a class="more cap" href="#people">Featured work<i aria-hidden="true">→</i></a>
+  <a class="more cap" href="#portfolio">Featured work<i aria-hidden="true">→</i></a>
  </section>
 
- <section class="view" id="v-cat">
-  <section class="sect" id="people" data-c="people">
-   <h2>People</h2>
-   <div class="grid" aria-label="People photographs"></div>
-   <p class="empty" hidden>More photographs coming soon.</p>
+  <section class="view" id="v-cat" aria-label="Portfolio">
+   <div class="grid" id="grid"></div>
+   <p class="empty" id="empty" hidden>More photographs coming soon.</p>
   </section>
-  <section class="sect" id="events" data-c="events">
-   <h2>Events</h2>
-   <div class="grid" aria-label="Events photographs"></div>
-   <p class="empty" hidden>More photographs coming soon.</p>
-  </section>
-  <section class="sect" id="places" data-c="places">
-   <h2>Places</h2>
-   <div class="grid" aria-label="Places photographs"></div>
-   <p class="empty" hidden>More photographs coming soon.</p>
-  </section>
- </section>
 
  <section class="view" id="v-about" aria-label="About">
   <div class="ab">
    <div class="ab-photo"><img src="img/portrait.jpg" alt="Portrait of Aashna Shah" width="176" height="229"></div>
-   <div class="ab-bio" id="bio">
+   <div><div class="ab-bio" id="bio">
     <p>I photograph people: portraits, candid moments and the gatherings where they happen. I'm drawn to warm, low light and quiet frames that feel like a still from a film. I also photograph places, at home in New York and while travelling.</p>
     <p>By day I'm a postdoctoral fellow at Harvard Medical School; my research lives at <a href="https://aashna-shah.com/" target="_blank" rel="noopener">aashna-shah.com</a>.</p>
    </div>
+   <p class="svc cap">Events<i>|</i>Portraits<i>|</i>Content<i>|</i>Editorial</p></div>
   </div>
  </section>
 
- <section class="work" id="work">
+  <section class="work" id="work">
   <h2>Let's work together</h2>
-  <a class="out cap" href="mailto:aashna.p.s@gmail.com">Inquire</a>
+  <a class="out cap" href="mailto:aashna.p.s@gmail.com?subject=Photography%20inquiry">Inquire</a>
+  <p class="mail" id="mail"><a href="mailto:aashna.p.s@gmail.com?subject=Photography%20inquiry">aashna.p.s@gmail.com</a></p>
  </section>
 </main>
 
 <footer><div class="wrap cap">
- <nav><a href="#people">People</a><a href="#events">Events</a><a href="#places">Places</a><a href="#about">About</a></nav>
+ <nav><a href="#portfolio">Portfolio</a><a href="#about">About</a></nav>
  <span>© 2026 Aashna Shah · New York City</span>
 </div></footer>
 
@@ -212,7 +211,7 @@ const grain=x=>(.16*hs(x)/100).toFixed(3);
 (function(){try{const c=document.createElement("canvas");c.width=c.height=160;const g=c.getContext("2d"),d=g.createImageData(160,160);
  for(let i=0;i<d.data.length;i+=4){const v=128+(Math.random()-.5)*110;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
  g.putImageData(d,0,0);document.documentElement.style.setProperty("--grain",`url(${c.toDataURL()})`)}catch(e){}})();
-let S=null,curC="people";
+let S=null;
 
 /* ---------- data ---------- */
 function normalize(d){
@@ -246,12 +245,13 @@ function framed(x,r,eager){ // r overrides the photo's own shape (section tiles)
  return `<div class="fr${hs(x)?" gr":""}" style="--go:${grain(x)};aspect-ratio:${r||ratioOf(x)}"><img src="${esc(x.small||x.src)}" alt="" ${eager?"":'loading="lazy"'} draggable="false" style="object-position:${fx}% ${fy}%;transform-origin:${fx}% ${fy}%;transform:scale(${z})${fl?";filter:"+fl:""}"></div>`}
 
 /* ---------- render ---------- */
-const onPhotos=()=>$("v-cat").classList.contains("on"),secOf=e=>e.target.closest&&e.target.closest(".sect");
-const coverOf=c=>{const s=S.sec[c];return s.coverPhoto||s.photos.find(x=>x.id===s.cover)||s.photos[0]};
+const onPhotos=()=>$("v-cat").classList.contains("on");
+// The portfolio is one list. The data still keeps it in three parts (c), shown one after the other.
+const flat=()=>Object.keys(CATS).flatMap(c=>S.sec[c].photos.map(x=>({x,c})));
 // Front page photos: the starred ones, in page order (5 at most).
 // The owner's own four show when nothing is starred, so the page is never empty.
 const PICKS=["mxnno3hff66it","mxnl20l3deol7","mxnieofzzn6k6","mxnklstv9t3l9"];
-function coverPhotos(){const all=Object.keys(CATS).flatMap(c=>S.sec[c].photos.map(x=>({x,c}))),st=all.filter(p=>p.x.cover).slice(0,5);
+function coverPhotos(){const all=flat(),st=all.filter(p=>p.x.cover).slice(0,5);
  return st.length?st:PICKS.map(id=>all.find(p=>p.x.id===id)).filter(Boolean)}
 const BIO=$("bio").innerHTML; // the text in this file shows until the owner writes their own
 function renderBio(){const b=$("bio");
@@ -259,42 +259,48 @@ function renderBio(){const b=$("bio");
 }
 function renderHome(){
  const own=p=>shape(p.x.w||2,p.x.h||3),wide=p=>own(p)==="3/2"; // horizontals run wide here, whatever their crop on the page
- const pic=(p,cls)=>p?`<a class="${cls}" href="#${p.c}">${framed({...p.x,small:null},own(p),1)}<span class="lb cap">${esc(CATS[p.c][0])}<i aria-hidden="true">→</i></span></a>`:"";
+ const pic=(p,cls)=>p?`<a class="${cls}" href="#portfolio${nameOf(p.x)?"/"+slug(nameOf(p.x)):""}">${framed({...p.x,small:null},own(p),1)}<span class="lb cap">${esc(nameOf(p.x)||"Portfolio")}<i aria-hidden="true">→</i></span></a>`:"";
  const [p1,p2,...rest]=coverPhotos(),W=rest.filter(wide),V=rest.filter(p=>!wide(p)),rows=[];
  while(W.length||V.length){const w=W.shift(),v=V.shift();
   if(w)rows.push(v?[pic(w,"w")+pic(v,"v"),"wv"]:[pic(w,"big")]);else{const v2=V.shift();rows.push([v2?pic(v,"sm lt")+pic(v2,"sm"):pic(v,"sm")])}}
  $("cover").innerHTML=`<div class="cv cv1">${pic(p1,"big")}<div class="cv-b"><div class="ab-head"><h1>Aashna Shah</h1><p class="cap mute">Photographer · New York City</p></div>${pic(p2,"")}</div></div>`
   +rows.map(([h,k])=>`<div class="cv ${k||""}">${h}</div>`).join("")}
+// Each series has a title. One typed in the editor is kept on its photos (x.label).
+// These are the starting titles, by photo id. An empty title shows nothing.
+const LABELS={};for(const [t,ids] of Object.entries({"Lamplight":"mxnnnep1nhldu mxnno3hff66it mxnnklz76tsea mxnnpa42y2hcd","Core Burn":"mxnl1tl9ectrz mxnl1dvazouia mxnl20l3deol7 mxnm9v7a6wfb2","Seasonal":"mxnieofzzn6k6 mxniggqtx9icc mxniih472w898 mxnifinikn6dn","Tiny Dinner":"mxnk39q52vvyv mxnisiwxyla5g mxno7zyq554fy mxnocbj0z3cbf","Summer Streets":"mxnor61k0fbt7 mxnklstv9t3l9 mxnj1n0tfrrk3 mxnoqvrs8xzem","Courtside":"mxnhzp9snh2qc mxni0xt5jqsvv mxni1crj869g6 mxnmoaxwdjm83"}))for(const id of ids.split(" "))LABELS[id]=t;
+const nameOf=x=>x.label??LABELS[x.id]??"",slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+// neighbouring photos with the same name form a series: {t: name, at: position of its first photo, L: its photos}
+function series(){const R=[];flat().forEach(({x},k)=>{const t=nameOf(x),l=R[R.length-1];if(l&&l.t===t)l.L.push(x);else R.push({t,at:k,L:[x]})});return R}
 // rows of 4 (2 on phones), each row starting below the tallest photo of the one above
-function gallery(c){
- $(c).querySelector(".grid").innerHTML=S.sec[c].photos.map((x,k)=>`<div class="item" data-k="${k}">${framed(x)}</div>`).join("");
- $(c).querySelector(".empty").hidden=S.sec[c].photos.length>0;
+function gallery(){
+ const item=(x,k)=>`<div class="item" data-k="${k}">${framed(x)}</div>`;
+ $("grid").innerHTML=series().map(({t,at,L})=>{let h="";for(let k=0;k<L.length;k+=4)h+=`<div class="four">${L.slice(k,k+4).map((x,i)=>item(x,at+k+i)).join("")}</div>`;
+  return `<section class="ser" data-s="${slug(t)}" data-at="${at}" data-n="${L.length}">${t?`<h2 class="rl">${esc(t)}</h2>`:""}${h}</section>`}).join("");
+ $("empty").hidden=!!$("grid").children.length;
 }
 function route(fresh){
  if(!S)return;
- if(location.hash==="#contact")history.replaceState(null,"","#about"); // Contact now lives on About
- const h=location.hash.slice(1)||"home";let v="home";
- if(CATS[h]){v="cat";curC=h;if(fresh||!onPhotos())Object.keys(CATS).forEach(gallery);}
+ if(CATS[location.hash.slice(1)])history.replaceState(null,"","#portfolio"); // old People, Events and Places links
+ if(location.hash==="#contact")history.replaceState(null,"","#about");
+ const h=location.hash.slice(1).split("/")[0]||"home";let v="home";
+ if(h==="portfolio"){v="cat";if(fresh||!onPhotos())gallery();}
  else if(h==="about"){v=h;renderBio()}
  else renderHome();
+ $("mail").hidden=v!=="about"; // the address itself only shows on About
  document.querySelectorAll("header nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+h));
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
  $("nav").classList.remove("open");$("menu").setAttribute("aria-expanded","false");
 }
 function rerender(){const y=scrollY;route(true);scrollTo(0,y)}
-// People, Events and Places links go to their part of the photo page: smoothly if it is already open
-function toSection(smooth){const e=CATS[location.hash.slice(1)]&&$(location.hash.slice(1)),behavior=smooth&&!matchMedia("(prefers-reduced-motion:reduce)").matches?"smooth":"instant";
- if(e)e.scrollIntoView({behavior});else scrollTo({top:0,behavior:"instant"})}
+// #portfolio/name goes to that series: smoothly if the portfolio is already open
+function toSection(smooth){const n=location.hash.split("/")[1],e=onPhotos()&&n&&[...document.querySelectorAll(".ser")].find(s=>s.dataset.s===n),behavior=smooth&&!matchMedia("(prefers-reduced-motion:reduce)").matches?"smooth":"instant";
+ if(e)e.scrollIntoView({behavior});else scrollTo({top:0,behavior})}
 addEventListener("hashchange",()=>{route();toSection(false)});
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
  const was=onPhotos(),h=a.getAttribute("href");if(h!==location.hash)history.pushState(null,"",h);route();toSection(was&&onPhotos())});
-// the menu underlines whichever part is on screen
-addEventListener("scroll",()=>{if(!onPhotos())return;const end=innerHeight+scrollY>=document.documentElement.scrollHeight-2;
- const c=Object.keys(CATS).filter((c,i)=>!i||end||$(c).getBoundingClientRect().top<innerHeight*.4).pop();
- document.querySelectorAll("header nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+c))},{passive:true});
 $("menu").onclick=()=>{const o=$("nav").classList.toggle("open");$("menu").setAttribute("aria-expanded",o)};
 
-boot().then(()=>{if(CATS[location.hash.slice(1)])toSection(false)});
+boot().then(()=>{if(onPhotos())toSection(false)});
 }
 </script>
 </body>
