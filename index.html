@@ -48,7 +48,7 @@ button.ph{cursor:zoom-in}button.ph:hover{opacity:.85}
 /* front page: uneven sizes with open space, on two shared column lines.
    Big photos run columns 1-7, small ones 9-12; every vertical gap is a multiple of --u. */
 .cv{--u:clamp(40px,5.5vw,72px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,2vw,28px);align-items:start}
-.feat{color:var(--mute);margin:0;padding:12px 0 20px}.cv+.cv{margin-top:calc(var(--u)*2)}.cv:last-child{margin-bottom:var(--u)}
+.cv1{padding-top:calc(var(--u)/2)}.cv+.cv{margin-top:calc(var(--u)*2)}.cv:last-child{margin-bottom:var(--u)}
 .cv .big{grid-column:1/8}.cv .sm{grid-column:9/13}.cv .sm.lt{grid-column:1/5}
 .cv-b{grid-column:9/13;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:var(--u)}
 .cv a{display:block;position:relative}
@@ -154,9 +154,8 @@ footer nav{gap:22px}
 
 <main class="wrap">
  <section class="view" id="v-home">
-  <p class="feat cap">Featured work</p>
   <div id="cover"></div>
-  <a class="more cap" href="#people">All work<i aria-hidden="true">→</i></a>
+  <a class="more cap" href="#people">Featured work<i aria-hidden="true">→</i></a>
  </section>
 
  <section class="view" id="v-cat">
@@ -181,8 +180,7 @@ footer nav{gap:22px}
   <div class="ab">
    <div class="ab-photo"><img src="img/portrait.jpg" alt="Portrait of Aashna Shah" width="176" height="229"></div>
    <div class="ab-bio" id="bio">
-    <p>I photograph people: portraits, candid moments and the gatherings where they happen.</p>
-    <p>I'm drawn to warm, low light and quiet frames that feel like a still from a film. I also photograph places, at home in New York and while travelling.</p>
+    <p>I photograph people: portraits, candid moments and the gatherings where they happen. I'm drawn to warm, low light and quiet frames that feel like a still from a film. I also photograph places, at home in New York and while travelling.</p>
     <p>By day I'm a postdoctoral fellow at Harvard Medical School; my research lives at <a href="https://aashna-shah.com/" target="_blank" rel="noopener">aashna-shah.com</a>.</p>
    </div>
   </div>
@@ -287,7 +285,6 @@ function route(fresh){
  else renderHome();
  document.querySelectorAll("header nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+h));
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
- $("work").style.display=v==="about"?"none":""; // About is only the portrait and bio
  $("nav").classList.remove("open");$("menu").setAttribute("aria-expanded","false");
 }
 function rerender(){const y=scrollY;route(true);scrollTo(0,y)}
