@@ -38,7 +38,6 @@ button.ph{cursor:zoom-in}button.ph:hover{opacity:.85}
 .phead{padding:clamp(40px,7vw,80px) 0 clamp(32px,5vw,56px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .phead h1{font-weight:300;font-size:clamp(26px,3.6vw,42px);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 0;line-height:1.1}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,40px);align-items:start;max-width:980px;margin:0 auto}
-.col{display:flex;flex-direction:column;gap:clamp(14px,3vw,40px)}
 .pnav{display:flex;justify-content:space-between;gap:20px;padding:72px 0 24px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .work{border-top:1px solid var(--line);margin-top:96px;padding:clamp(64px,9vw,110px) 0;text-align:center}
 .work h2{font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 18px}
@@ -113,7 +112,6 @@ footer nav{gap:22px}
 .mv button{font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:left;background:none;border:0;padding:12px;cursor:pointer;color:#111}
 .mv button:hover,.mv button:focus-visible{background:#111;color:#fff}
 .item{position:relative}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){
  .cbox{grid-template-columns:1fr;grid-template-rows:38vh minmax(0,1fr);height:92vh;height:92dvh;gap:14px}.cside{align-self:stretch;min-height:0}
  header .wrap{height:64px}
@@ -250,7 +248,6 @@ function framed(x,r,eager){ // r overrides the photo's own shape (section tiles)
 /* ---------- render ---------- */
 const onPhotos=()=>$("v-cat").classList.contains("on"),secOf=e=>e.target.closest&&e.target.closest(".sect");
 const coverOf=c=>{const s=S.sec[c];return s.coverPhoto||s.photos.find(x=>x.id===s.cover)||s.photos[0]};
-function cols(){const w=innerWidth;return w<=760?2:w<=1100?3:4}
 // Front page photos: the starred ones, in page order (5 at most).
 // The owner's own four show when nothing is starred, so the page is never empty.
 const PICKS=["mxnno3hff66it","mxnl20l3deol7","mxnieofzzn6k6","mxnklstv9t3l9"];
@@ -268,13 +265,10 @@ function renderHome(){
   if(w)rows.push(v?[pic(w,"w")+pic(v,"v"),"wv"]:[pic(w,"big")]);else{const v2=V.shift();rows.push([v2?pic(v,"sm lt")+pic(v2,"sm"):pic(v,"sm")])}}
  $("cover").innerHTML=`<div class="cv cv1">${pic(p1,"big")}<div class="cv-b"><div class="ab-head"><h1>Aashna Shah</h1><p class="cap mute">Photographer · New York City</p></div>${pic(p2,"")}</div></div>`
   +rows.map(([h,k])=>`<div class="cv ${k||""}">${h}</div>`).join("")}
+// rows of 4 (2 on phones), each row starting below the tallest photo of the one above
 function gallery(c){
- const L=S.sec[c].photos,n=cols(),cs=Array.from({length:n},()=>[]),h=new Array(n).fill(0);
- L.forEach((x,k)=>{const j=h.indexOf(Math.min(...h));cs[j].push(k);h[j]+=1/num(ratioOf(x))});
- const cov=coverOf(c);
- $(c).querySelector(".grid").innerHTML=cs.map(col=>`<div class="col">${col.map(k=>{const x=L[k];
-  return `<div class="item" data-k="${k}">${framed(x)}</div>`}).join("")}</div>`).join("");
- $(c).querySelector(".empty").hidden=L.length>0;
+ $(c).querySelector(".grid").innerHTML=S.sec[c].photos.map((x,k)=>`<div class="item" data-k="${k}">${framed(x)}</div>`).join("");
+ $(c).querySelector(".empty").hidden=S.sec[c].photos.length>0;
 }
 function route(fresh){
  if(!S)return;
@@ -298,7 +292,6 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 addEventListener("scroll",()=>{if(!onPhotos())return;const end=innerHeight+scrollY>=document.documentElement.scrollHeight-2;
  const c=Object.keys(CATS).filter((c,i)=>!i||end||$(c).getBoundingClientRect().top<innerHeight*.4).pop();
  document.querySelectorAll("header nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+c))},{passive:true});
-let lc=cols();addEventListener("resize",()=>{if(cols()!==lc){lc=cols();if(onPhotos())Object.keys(CATS).forEach(gallery)}});
 $("menu").onclick=()=>{const o=$("nav").classList.toggle("open");$("menu").setAttribute("aria-expanded",o)};
 
 boot().then(()=>{if(CATS[location.hash.slice(1)])toSection(false)});
